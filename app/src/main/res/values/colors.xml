@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="icon_background">#246B4B</color>
+    <color name="warm_ivory">#FAF8F2</color>
+    <color name="forest_green">#246B4B</color>
+    <color name="muted_rose">#C77D87</color>
+    <color name="deep_charcoal">#252720</color>
+    <color name="muted_grey">#77776F</color>
+    <color name="card_white">#FFFFFF</color>
+    <color name="soft_beige">#EAE5D9</color>
+</resources>
