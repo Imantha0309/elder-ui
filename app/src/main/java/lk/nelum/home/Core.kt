@@ -549,21 +549,24 @@ abstract class BaseActivity : Activity() {
     @Suppress("DEPRECATION")
     fun show(root: View) {
         root.setBackgroundColor(Palette.PARCHMENT)
-        window.statusBarColor = Palette.PARCHMENT
-        window.navigationBarColor = Palette.PARCHMENT
-        if (Build.VERSION.SDK_INT >= 30) {
-            val bars = WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS or
-                WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS
-            window.insetsController?.setSystemBarsAppearance(if (Palette.isDark) 0 else bars, bars)
-        } else {
-            window.decorView.systemUiVisibility = if (Palette.isDark) 0 else (0x2000 or 0x10)
-        }
         root.setOnApplyWindowInsetsListener { v, i ->
             v.setPadding(i.systemWindowInsetLeft, i.systemWindowInsetTop,
                 i.systemWindowInsetRight, i.systemWindowInsetBottom)
             i
         }
         setContentView(root)
+        // The system bar controller exists only after the content view is installed.
+        try {
+            window.statusBarColor = Palette.PARCHMENT
+            window.navigationBarColor = Palette.PARCHMENT
+            if (Build.VERSION.SDK_INT >= 30) {
+                val bars = WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS or
+                    WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS
+                window.insetsController?.setSystemBarsAppearance(if (Palette.isDark) 0 else bars, bars)
+            } else {
+                window.decorView.systemUiVisibility = if (Palette.isDark) 0 else (0x2000 or 0x10)
+            }
+        } catch (e: Exception) { }
     }
 
     companion object { const val REQUEST_CALL = 10 }
